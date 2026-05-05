@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=Rye&display=swap');
+
+:root {
+    --gold-light: #f3d77a;
+    --gold-soft: rgba(201, 154, 46, 0.28);
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    font-family: "Rye", serif;
+    font-weight: 400;
+    font-style: normal;
+    overflow: hidden;
+    background: url('assets/museum-bg.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #241909;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(245, 226, 182, 0.18),
+            rgba(40, 24, 8, 0.18));
+    z-index: -2;
+}
+
+/* FOOTER */
+
+.museum-footer {
+    position: fixed;
+    bottom: 10%;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* SOUND BUTTON */
+
+.sound-btn {
+    position: absolute;
+    top: 3px;
+    right: 3.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(123, 86, 19, 0.42);
+    border-radius: 999px;
+    background: #EDE2D9;
+    color: black;
+    box-shadow:
+        0 10px 24px rgba(62, 39, 9, 0.22),
+        inset 0 0 0 1px rgba(255, 248, 220, 0.45);
+    cursor: pointer;
+    pointer-events: auto;
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.sound-btn:hover {
+    transform: scale(1.08);
+    color: black;
+    border-color: #d8d2c8;
+    box-shadow:
+        0 0 26px rgba(201, 154, 46, 0.35),
+        0 12px 28px rgba(62, 39, 9, 0.24),
+        inset 0 0 0 1px rgba(255, 248, 220, 0.62);
+}
+
+.sound-btn.active {
+    color: #2a1a08;
+    background: #EDE2D9;
+    border-color: #d8d2c8;
+    box-shadow:
+        0 0 30px rgba(201, 154, 46, 0.48),
+        0 12px 28px rgba(62, 39, 9, 0.24),
+        inset 0 0 0 1px rgba(255, 248, 220, 0.7);
+}
+
+.sound-btn.clicked {
+    animation: soundButtonTap 0.32s ease;
+}
+
+.sound-icon {
+    display: block;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+@keyframes soundButtonTap {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(0.86);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* GALLERY */
+.gallery {
+    position: relative;
+    display: flex;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    scroll-behavior: auto;
+    gap: 2vw;
+}
+
+.panel {
+    position: relative;
+    min-width: 80vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 90px;
+    box-sizing: border-box;
+    transition: transform 0.4s ease;
+    z-index: 2;
+}
+
+.panel.active {
+    transform: scale(1.035);
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+/* ARTWORK FRAME */
+
+.frame {
+    position: relative;
+    width: 410px;
+    height: 320px;
+    padding: 1rem;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    background: #16110b;
+    border: 10px solid #3a2612;
+    box-shadow:
+        0 18px 40px rgba(42, 27, 8, 0.48),
+        inset 0 0 14px rgba(255, 236, 184, 0.12);
+    overflow: hidden;
+    transition: transform 0.35s ease;
+}
+
+.frame:hover {
+    transform: scale(1.1);
+}
+
+.frame a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.artwork {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(22, 17, 11, 0.75);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 2rem;
+    padding-left: 5px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.frame:hover .project-play {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* MUSEUM LABEL */
+.description {
+    position: relative;
+    width: 420px;
+    flex-shrink: 0;
+    text-align: left;
+    background: #EDE2D9;
+    color: #111;
+    padding: 2rem 2rem 2rem 2rem;
+    border: 1px solid rgba(200, 190, 178, 0.8);
+    border-radius: 0;
+    box-sizing: border-box;
+    box-shadow:
+        -7px 8px 10px rgba(0, 0, 0, 0.22),
+        0 18px 12px rgba(0, 0, 0, 0.26),
+        0 28px 24px rgba(0, 0, 0, 0.12);
+}
+
+.description-top {
+    display: block;
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(160, 150, 138, 0.28);
+}
+
+.description h2 {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.description p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    font-weight: 400;
+    color: #333;
+    max-width: 88%;
+}
+
+/* SCULPTURES */
+.sculpture-section {
+    position: relative;
+    width: 22vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sculpture-anchor {
+    position: relative;
+    opacity: 0.96;
+    filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.45));
+}
+
+.sculpture-anchor:hover {
+    cursor: pointer;
+    filter: drop-shadow(0 25px 30px var(--gold-light));
+}
+
+.floating-sculpture {
+    width: 22vw;
+    height: auto;
+    transform: rotate(var(--rotate));
+    animation: floatSculpture var(--duration) ease-in-out infinite;
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        filter 0.35s ease;
+}
+
+.sculpture-anchor.revealed .floating-sculpture {
+    filter:
+        drop-shadow(0 0 20px var(--gold-light)) drop-shadow(0 20px 30px var(--gold-soft));
+}
+
+.sculpture-one {
+    --rotate: 7deg;
+    --duration: 6.5s;
+}
+
+.sculpture-two {
+    --rotate: -4deg;
+    --duration: 7s;
+}
+
+.sculpture-three {
+    --rotate: 6deg;
+    --duration: 6s;
+}
+
+.sculpture-four {
+    --rotate: -5deg;
+    --duration: 6.8s;
+}
+
+@keyframes floatSculpture {
+    0% {
+        transform: translateY(0) rotate(var(--rotate)) scale(1);
+    }
+
+    50% {
+        transform: translateY(-2.2vh) rotate(calc(var(--rotate) + 2deg)) scale(1.04);
+    }
+
+    100% {
+        transform: translateY(0) rotate(var(--rotate)) scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .gallery {
+        display: flex;
+        flex-direction: row;
+        height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: hidden;
+    }
+
+    /* .museum-footer {
+        bottom: 10%;
+    } */
+
+    .title {
+        font-size: 2rem;
+        letter-spacing: 0.08em;
+    }
+
+    .sound-btn {
+        top: -2px;
+        right: 1rem;
+        width: 44px;
+        height: 44px;
+    }
+
+    .sound-icon {
+        font-size: 1.25rem;
+    }
+
+    .panel {
+        min-width: 100vw;
+        width: 100vw;
+        height: 100dvh;
+        min-height: 100dvh;
+        padding-top: 95px;
+        padding-bottom: 28px;
+    }
+
+    .panel.active {
+        transform: none;
+    }
+
+    .content {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 1.4rem;
+    }
+
+    .frame {
+        width: 84vw;
+        height: calc(84vw * 320 / 410);
+        max-width: 410px;
+        max-height: 320px;
+    }
+
+    .description {
+        width: 84vw;
+        max-width: 470px;
+        padding: 1.5rem 1.4rem 1.35rem 1.4rem;
+    }
+
+    .description h2 {
+        font-size: 1.55rem;
+    }
+
+    .description p {
+        font-size: 0.85rem;
+        line-height: 1.25;
+        max-width: 100%;
+    }
+
+    .sculpture-section {
+        min-width: 28vw;
+        width: 28vw;
+        height: 100dvh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 0;
+        flex-shrink: 0;
+    }
+
+    .floating-sculpture {
+        width: 23vh;
+    }
+}
